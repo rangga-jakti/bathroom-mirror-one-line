@@ -28,6 +28,7 @@ def validate(line: str) -> None:
     assert "coffee has your name on it" in line, "care, made concrete"
     assert "Still my favorite face" in line, "the warm turn"
     assert line.endswith("Go get today."), "send them out the door"
+    assert line.count(".") == 3, "three short beats, glance-readable"
 
 
 def main() -> None:
