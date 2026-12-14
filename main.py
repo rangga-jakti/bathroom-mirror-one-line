@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Write one bathroom-mirror note: sleepy chaos, then the warm part.
+"""Write one bathroom-mirror note: the verdict before brushing.
 
-The joke is the morning inventory a partner actually notices, hair
-with plans of its own and toothpaste on the chin, with coffee waiting
-as proof of care. The turn, still my favorite face, is what makes it
-a note worth keeping instead of a generic pep talk.
+Three fast exhibits anyone recognizes in a mirror, hair, breath,
+and coffee already ready, then the verdict that makes it a note
+worth sticking up: marry that sleepy face again, before brushing,
+before anything is fixed. The joke is specific, the warmth is
+unconditional, and the whole thing reads in one glance.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Hey sleepyhead: hair has plans, chin has toothpaste, coffee has "
-    "your name on it. Still my favorite face. Go get today."
+    "Hair: chaos. Breath: crime scene. Coffee: ready. "
+    "Verdict: I'd marry that sleepy face again before you even brush."
 )
 
 
@@ -21,14 +22,12 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 140, "the gate allows 1 to 140 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # The morning scene, the care, and the warm turn all have to land.
-    assert line.startswith("Hey sleepyhead:"), "a real voice, first words"
-    assert "hair has plans" in line, "the funny specific detail"
-    assert "chin has toothpaste" in line, "the mirror detail"
-    assert "coffee has your name on it" in line, "care, made concrete"
-    assert "Still my favorite face" in line, "the warm turn"
-    assert line.endswith("Go get today."), "send them out the door"
-    assert line.count(".") == 3, "three short beats, glance-readable"
+    # The exhibits, the care, and the verdict all land in one glance.
+    assert line.startswith("Hair: chaos."), "the mirror exhibit"
+    assert "Breath: crime scene." in line, "the joke"
+    assert "Coffee: ready." in line, "care, already done"
+    assert "marry that sleepy face again" in line, "the warm turn"
+    assert line.endswith("before you even brush."), "unconditional"
 
 
 def main() -> None:
